@@ -1,0 +1,108 @@
+/* Hidden on screen by default */
+.cheat-sheet-container {
+  display: none;
+}
+
+@media print {
+  /* Hide the rest of the app */
+  body > * {
+    display: none !important;
+  }
+  
+  /* Reset body styles for print */
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Show the cheat sheet directly on body */
+  body > #root > div {
+    display: none !important;
+  }
+
+  /* Wait, the #root contains SimulatorProvider > CheatSheet.
+     Instead of body > *, let's hide .app-container and show .cheat-sheet-container */
+  
+  #root, .app-container {
+    background: transparent !important;
+  }
+  
+  .header-controls, .main-content, .packet-visualizer, .modal-overlay, .practice-container {
+    display: none !important;
+  }
+  
+  .cheat-sheet-container {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: black;
+    font-family: Arial, sans-serif;
+  }
+  
+  .cheat-sheet-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+  }
+  
+  .cheat-sheet-header h1 {
+    margin: 0 0 10px 0;
+    font-size: 24pt;
+  }
+  
+  .cheat-sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+  
+  .cheat-sheet-table th {
+    background-color: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 8px;
+    text-align: left;
+    border: 1px solid #ddd;
+  }
+  
+  .cheat-sheet-table td {
+    padding: 10px 8px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+  }
+  
+  .layer-num {
+    font-weight: bold;
+    text-align: center;
+    font-size: 14pt;
+  }
+  
+  .layer-name {
+    font-weight: bold;
+  }
+  
+  tr {
+    page-break-inside: avoid;
+  }
+
+  /* Attempt to color rows slightly based on layer color but very light for print */
+  tr:nth-child(even) td {
+    background-color: #f9f9f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .cheat-sheet-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 9pt;
+    color: #666;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+  }
+}

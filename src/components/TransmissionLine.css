@@ -1,0 +1,200 @@
+.transmission-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0.5;
+  min-width: 150px;
+  position: relative;
+  align-self: flex-end;
+  margin-bottom: 2rem; /* align with bottom layer */
+}
+
+.transmission-line {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 4px;
+  position: relative;
+  overflow: visible;
+  transition: all var(--transition-speed);
+}
+
+.line-core {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--layer-1) 50%, 
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+}
+
+.transmission-line.active .line-core {
+  opacity: 1;
+  animation: transmitBits 1s linear infinite;
+}
+
+.transmission-line.glitch .line-core {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #e11d48 20%, 
+    transparent 40%,
+    #e11d48 60%,
+    transparent 100%
+  );
+  animation: transmitBits 0.2s linear infinite, errorShake 0.3s infinite;
+}
+
+.bits-stream {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  color: var(--layer-1);
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+  font-size: 14px;
+  animation: slideBits 2s linear infinite;
+  white-space: nowrap;
+}
+
+.bits-stream.dense {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.transmission-line.glitch .bits-stream {
+  color: #e11d48;
+}
+
+@keyframes slideBits {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(50%); }
+}
+
+.hops-container {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none; /* Let clicks pass through if needed */
+}
+
+.hop-node {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 5;
+  pointer-events: auto; /* Re-enable for tooltip */
+  cursor: help;
+}
+
+.hop-node.router {
+  border-color: var(--layer-3);
+  color: var(--layer-3);
+}
+
+.hop-node.switch {
+  border-color: var(--layer-2);
+  color: var(--layer-2);
+}
+
+.hop-node span {
+  position: absolute;
+  top: 100%;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  background: var(--bg-secondary);
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+
+.hop-node:hover span {
+  opacity: 1;
+  visibility: visible;
+}
+
+.transmission-status {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--layer-1);
+}
+
+.idle-text {
+  color: var(--text-secondary);
+}
+
+.status-icon {
+  animation: pulse 1s infinite alternate;
+}
+
+.error-icon {
+  color: #e11d48;
+  animation: pulseError 0.5s infinite alternate;
+}
+
+.error-text {
+  color: #e11d48;
+  font-weight: 700;
+}
+
+@keyframes pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseError {
+  from { opacity: 0.2; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+@media (max-width: 900px) {
+  .transmission-container {
+    width: 8px;
+    height: 100px;
+    align-self: center;
+    margin: 1rem 0;
+    flex-direction: row;
+  }
+  .transmission-line {
+    width: 8px;
+    height: 100%;
+  }
+  .line-core {
+    background: linear-gradient(180deg, transparent, var(--layer-1), transparent);
+    background-size: 100% 200%;
+  }
+  .transmission-status {
+    position: absolute;
+    right: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+  }
+  .bits-stream, .hops-container {
+    display: none;
+  }
+}
